@@ -129,8 +129,11 @@ function startQuiz() {
         alert("Please enter your name to start the quiz.");
         return;
     }
+    
+    // Play background music after user interaction (for mobile compatibility)
+    backgroundMusic.play();
+
     playSound(clickSound);
-    backgroundMusic.pause();
     currentLevelIndex = 0;
     totalScore = 0;
     for (const level in scores) {
@@ -231,7 +234,7 @@ function checkAnswer(selectedBtn, selectedIndex) {
         }, 1000); // 1 second delay
     } else {
         playSound(wrongSound);
-        feedbackText.textContent = `Oops! It's ok..,try the next question, ${username}! 😥`;
+        feedbackText.textContent = `Nice try, ${username}! 😥`;
         selectedBtn.classList.add('wrong');
         correctAnswerText.textContent = `The correct answer is: ${questionData.options[questionData.answer]}`;
         optionButtons[questionData.answer].classList.add('correct');
